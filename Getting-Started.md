@@ -12,8 +12,8 @@ You have two options. Pick the one that suits you.
 
 If you just want to open the app in your browser with zero setup:
 
-1. **Clone or download the repository** from GitHub.
-2. **Open `miyapad.html`** in your browser (double-click it or drag it into a browser window).
+- **Online:** Open [lordfoogthe4rd.github.io/miyapad](https://lordfoogthe4rd.github.io/miyapad/) — always the latest release.
+- **Offline:** Download `miyapad.html` from the [Releases page](https://github.com/LordFoogThe4rd/miyapad/releases/latest) and open it in your browser.
 
 That's it. The app runs entirely in the browser with no server needed. Your sessions, templates, and themes are saved to your browser's IndexedDB storage.
 
