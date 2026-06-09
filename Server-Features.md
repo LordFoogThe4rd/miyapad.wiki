@@ -40,21 +40,36 @@ To view the current compression configuration for each table, click **Show Confi
 
 ## Database Maintenance
 
-The server provides several tools to maintain your database, all accessible from the **Database Tools** section in the sidebar.
+The server provides several tools to maintain your database, all accessible from the **Database Tools** section in the sidebar (visible only when connected to the Miyapad backend server).
 
 ### VACUUM
 
 Click the **VACUUM** button to reclaim unused space. This rebuilds the database file from scratch, discarding deleted records and compacting the storage. A confirmation dialog appears before running.
 
-### Incremental Maintenance
+### Zstd Maintenance
 
-Zstandard compression uses dictionaries that need periodic retraining. The server automatically runs incremental maintenance every 5 minutes in the background, but you can also trigger it manually:
+Zstandard compression uses per-table dictionaries that benefit from periodic retraining. The server calls `zstd_incremental_maintenance()` which retrains dictionaries on recently modified data. You can trigger it manually with the **Run Full** or **Run Single** buttons, or set up the **Maintenance Scheduler** to run automatically.
+
+#### Manual Maintenance
 
 | Button | What it does |
 |---|---|
-| **Full Maintenance** | Trains compression dictionaries on all table data with full database load. |
-| **Single Item** | Trains on a single item only, minimal database load. |
-| **Custom** | Lets you set a duration limit (in seconds) and a database load factor (0.0–1.0). |
+| **Run Full** | Trains compression dictionaries on all table data with full database load. Calls `zstd_incremental_maintenance(NULL, 1)`. |
+| **Run Single** | Trains on a single 30-second cycle with reduced load. Calls `zstd_incremental_maintenance(30, 0.1)`. |
+
+#### Maintenance Scheduler
+
+The scheduler lets you automate maintenance with configurable duration, CPU load, and trigger timing. It supplements the background maintenance that runs every 5 minutes.
+
+| Setting | Type | Default | What it does |
+|---|---|---|---|
+| **Duration (sec)** | Number input | `5` | How long each maintenance cycle should run (`null` = unlimited / until idle). |
+| **DB Load** | Slider (0.0–1.0, step 0.1) | `0.5` | CPU load target forwarded to `zstd_incremental_maintenance`. Lower values reduce interference with other processes. |
+| **Maintenance Mode** | Dropdown | `shutdown` | When maintenance runs: **interval** — runs every N seconds on a loop; **startup** — runs once when the server starts; **shutdown** — runs once when the server stops. |
+| **Interval (sec)** | Number input | `60` | Only shown when mode is **interval**. How often to repeat maintenance. |
+| **WAL Enabled** | Checkbox | Off | Toggles the database to WAL (Write-Ahead Logging) mode. WAL allows concurrent reads during writes, which can improve performance. Requires a reconnect to take effect. |
+
+Changes to Duration, DB Load, and Mode/Interval/WAL are saved to the server automatically as you interact (with a short debounce). No save button needed.
 
 ---
 
