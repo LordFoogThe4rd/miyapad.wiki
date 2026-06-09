@@ -59,7 +59,7 @@ Zstandard compression uses per-table dictionaries that benefit from periodic ret
 
 #### Maintenance Scheduler
 
-The scheduler lets you automate maintenance with configurable duration, CPU load, and trigger timing. It supplements the background maintenance that runs every 5 minutes.
+The scheduler lets you automate maintenance with configurable duration, CPU load, and trigger timing.
 
 | Setting | Type | Default | What it does |
 |---|---|---|---|
