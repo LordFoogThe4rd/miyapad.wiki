@@ -100,7 +100,7 @@ Tokens with a probability of 1 (utterly predictable) have no background color.
 
 Hover over any generated token to see a popup showing alternative tokens the model considered, ranked by probability:
 
-[PLACEHOLDER - ADD EXAMPLE IMAGE HERE]
+![Token Probability Display](https://raw.githubusercontent.com/LordFoogThe4rd/miyapad/master/docs/assets/probs.png)
 
 ### Display Modes
 
