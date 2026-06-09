@@ -56,6 +56,21 @@ Any API that speaks the OpenAI Text Completions or Chat Completions protocol. Th
 - **Strict API Mode** — When enabled, non-standard fields (XTC, DRY, Min P, TFS, etc.) are stripped from requests. Use this if your API provider rejects unknown parameters.
 - **Chat Completions API** — Switches from the `/v1/completions` endpoint to `/v1/chat/completions`. Use this for chat-optimized models. The prompt is split into messages based on your selected instruct template.
 
+### DeepSeek
+
+[DeepSeek](https://deepseek.com/) is a hosted API provider offering a range of powerful models via OpenAI-compatible endpoints.
+
+- **URL:** Fixed to `https://api.deepseek.com` (read-only, managed automatically)
+- **API Key:** Required (sent as `Bearer` token). If rejected, the field turns red and shows a warning. 429 errors indicate insufficient quota.
+- **Model selection:** Type or pick from the auto-fetched model list via `/v1/models`. Defaults to `deepseek-v4-flash` if no model is entered.
+- **Chat Completions API:** Toggle between `/v1/chat/completions` and `/v1/beta/completions` (FIM). Defaults to chat completions when switching to DeepSeek.
+- **Max Tokens:** `-1` defaults to 1024
+- **Grammar:** Uses EBNF format (see [Extended Backus–Naur form](https://en.wikipedia.org/wiki/Extended_Backus%E2%80%93Naur_form)).
+- **Token counting:** Not supported — token counts are skipped for author's note, memory, and world info.
+- **Extra option:** **Strict API** — when enabled, non-standard fields are stripped from requests.
+
+> **Note:** DeepSeek endpoints can return logprobs for token probability display. Sampling parameters are limited to those supported by the DeepSeek API (temperature, top_p, stop, seed, presence/frequency penalty).
+
 ### AI Horde
 
 [AI Horde](https://aihorde.net/) is a free, crowdsourced GPU cluster. Anyone can donate or request compute.
@@ -80,15 +95,15 @@ See [[AI-Horde]] for detailed usage.
 2. Enter the full URL of your backend (e.g. `http://192.168.1.50:8080`).
 3. Select the matching **API** from the dropdown.
 
-When you switch API types, the port number is automatically updated to the default for that backend (8080 for llama.cpp, 5001 for KoboldCpp). You can change it back if your server uses a custom port.
+When you switch API types, the URL is reset to the default for that backend — port number and pathname are cleared (8080 for llama.cpp, 5001 for KoboldCpp). You can change it back if your server uses a custom port or path. For DeepSeek and AI Horde, the URL is fixed to the service endpoint and the field is read-only.
 
-> **AI Horde** users don't need to set a URL — it's hardcoded to `https://aihorde.net/api` and the field is read-only.
+> **AI Horde** and **DeepSeek** users don't need to set a URL — they're hardcoded to their respective service endpoints and the field is read-only.
 
 ---
 
 ## API Keys
 
-For backends that require authentication (OpenAI-compatible APIs, AI Horde with a registered account):
+For backends that require authentication (OpenAI-compatible APIs, DeepSeek, AI Horde with a registered account):
 
 1. Enter the key in the **API Key** field (shown as a password by default).
 2. Click the eye icon to toggle visibility.
@@ -112,6 +127,7 @@ Model selection works differently depending on the backend:
 | **llama.cpp** | The server picks the model. No selection needed. |
 | **KoboldCpp** | The server picks the model. No selection needed. |
 | **OpenAI Compatible** | Type or pick from the auto-fetched model list. |
+| **DeepSeek** | Type or pick from the auto-fetched model list. |
 | **AI Horde** | Browse and select models in the dedicated modal. |
 
 ---

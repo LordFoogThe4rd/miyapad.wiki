@@ -32,7 +32,7 @@ In the sidebar's **Instruct Template** section, there's a button that toggles Ch
 
 ### The "Chat Completions API" Checkbox
 
-This checkbox appears only when you select **OpenAI Compatible** as your API type:
+This checkbox appears when you select **OpenAI Compatible** or **DeepSeek** as your API type. When switching to DeepSeek, chat completions is turned on by default, but you can uncheck it to use the FIM endpoint at `/beta/completions` instead.
 
 > Label: `Chat Completions API`
 > Tooltip: *"If enabled, the chat API endpoint will be used, and the prompt will be split into chat messages based on the delimiters defined in the selected instruct template."*
@@ -45,9 +45,9 @@ When you check **Chat Completions API**, Miyapad:
 4. The "Toggle Chat Mode" button is disabled while Chat Completions API is active (the chat endpoint already handles conversation logic natively).
 
 Use this checkbox when:
-- You're using a chat-optimized model (Llama 3, Mistral, GPT, Claude, etc.)
+- You're using a chat-optimized model (Llama 3, Mistral, GPT, Claude, DeepSeek, etc.)
 - You want proper `system`, `user`, and `assistant` role distinction on the API level
-- You're connecting to OpenAI, Together AI, OpenRouter, or any provider that expects `/v1/chat/completions`
+- You're connecting to OpenAI, Together AI, OpenRouter, DeepSeek, or any provider that expects `/v1/chat/completions`
 
 ---
 
@@ -148,7 +148,7 @@ This is useful when:
 |---|---|
 | Continue raw text, write prose, FIM | Completion mode (Chat Mode off, Chat Completions API off) |
 | Talk to a chat model over a raw completion endpoint | **Toggle Chat Mode** button (works with any backend) |
-| Talk to a chat model over the proper chat endpoint | **Chat Completions API** checkbox (OpenAI-compatible only) |
+| Talk to a chat model over the proper chat endpoint | **Chat Completions API** checkbox (OpenAI-compatible / DeepSeek) |
 | Switch existing text from one chat format to another | **Apply Chat Template** in the Instruct Templates modal |
 
 ---

@@ -67,7 +67,7 @@ node server.js --port 8080 --password mysecret
 
 ## Connecting to a Backend
 
-Miyapad is a frontend — it needs an AI backend to generate text. It supports four types:
+Miyapad is a frontend — it needs an AI backend to generate text. It supports five types:
 
 ### llama.cpp
 
@@ -92,6 +92,10 @@ For services like [TextGen](https://github.com/oobabooga/textgen) (ooba), [Tabby
 In Miyapad, set **Server** to the server's URL (e.g., `http://127.0.0.1:5000`), select **API: OpenAI Compatible**, and optionally enter an **API Key**.
 
 For OpenAI's own API or Together AI, just enter their endpoint URL and your API key.
+
+### DeepSeek
+
+Select **API: DeepSeek**. The server URL is fixed to `https://api.deepseek.com` (read-only). You must enter a valid DeepSeek API key. Chat completions (`/v1/chat/completions`) is enabled by default, with FIM completions available via `/v1/beta/completions`.
 
 ### AI Horde
 

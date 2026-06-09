@@ -280,7 +280,7 @@ Enter as a JSON array of strings. Example: `["I'm sorry", "As an AI", "***"]`
 **What it does:** The maximum number of tokens the model is allowed to generate in a single prediction.
 
 - **llama.cpp:** -1 means unlimited (predict until a stop condition is met).
-- **OpenAI-compatible / KoboldCpp:** -1 defaults to 1024.
+- **OpenAI-compatible / KoboldCpp / DeepSeek:** -1 defaults to 1024.
 - **AI Horde:** -1 defaults to 512 (minimum 16).
 
 **Typical value:** 200–500 for chat, 500–2000 for story generation.
@@ -302,11 +302,11 @@ Enter as a JSON array of strings. Example: `["I'm sorry", "As an AI", "***"]`
 **What it does:** Forces the model's output to follow a formal grammar (set of rules) you define. This is how you constrain the output to valid JSON, chess moves, structured data, or any pattern you can describe.
 
 - **llama.cpp:** Uses GBNF grammar format (see [llama.cpp grammars README](https://github.com/ggerganov/llama.cpp/blob/master/grammars/README.md)).
-- **OpenAI-compatible:** Uses EBNF format (see [Extended Backus–Naur form](https://en.wikipedia.org/wiki/Extended_Backus%E2%80%93Naur_form)).
+- **OpenAI-compatible / DeepSeek:** Uses EBNF format (see [Extended Backus–Naur form](https://en.wikipedia.org/wiki/Extended_Backus%E2%80%93Naur_form)).
 
 Open the **Grammar** modal from the Sampling section to edit. The modal shows an example for each format.
 
-**Supported by:** llama.cpp, OpenAI-compatible (when not in Strict API Mode).
+**Supported by:** llama.cpp, OpenAI-compatible, DeepSeek (when not in Strict API Mode).
 
 ---
 
@@ -360,18 +360,18 @@ The generation stops as soon as any string in the array appears.
 
 ---
 
-## Strict API Mode (OpenAI-compatible only)
+## Strict API Mode
 
-**What it does:** When enabled, only standard OpenAI API parameters are included in requests. Non-standard fields (XTC, DRY, Min P, TFS Z, Top K, Typical P, Mirostat, DynaTemp, Repetition Penalty details, Grammar, Banned Strings, Ignore EOS) are stripped.
+**What it does:** When enabled, only standard API parameters are included in requests. Non-standard fields (XTC, DRY, Min P, TFS Z, Top K, Typical P, Mirostat, DynaTemp, Repetition Penalty details, Grammar, Banned Strings, Ignore EOS) are stripped.
 
-Use this if your OpenAI-compatible provider:
+Use this if your provider:
 - Returns errors about unknown parameters
 - Rejects requests with unexpected fields
-- Is a strict OpenAI API implementation
+- Is a strict API implementation
 
 When enabled, the non-standard sampler controls are hidden from the sidebar.
 
-**Supported by:** OpenAI-compatible backends only.
+**Supported by:** OpenAI-compatible and DeepSeek backends.
 
 ---
 
