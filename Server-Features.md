@@ -1,0 +1,142 @@
+# Server Features
+
+These features are only available when running the Node.js backend server. If you're using the standalone HTML file (opened directly in your browser), none of this applies — your data is stored in IndexedDB instead.
+
+When you run the backend server, you get persistent SQLite storage, transparent Zstandard compression, automatic backups, and server-side tokenization. These features work automatically in the background or through the **Preferences > Server** tab and the **Database Tools** section in the sidebar.
+
+---
+
+## SQLite Storage
+
+The server stores all your sessions, templates, and themes in a single SQLite database file (`web-session-storage.db` by default).
+
+| Data | Stored in |
+|---|---|
+| Sessions | `sessions` table |
+| Templates | `templates` table |
+| Themes | `themes` table |
+| Session names and metadata | `names` table |
+
+The database file path can be changed with `--storagePath` or the `MIYAPAD_STORAGE_PATH` environment variable.
+
+---
+
+## Zstd Compression
+
+The server uses the `sqlite-zstd` extension to apply transparent Zstandard compression to the `session_data`, `template_data`, and `theme_data` columns. Compression is enabled automatically when you start the server for the first time — you don't need to configure anything.
+
+You can adjust compression settings from the **Database Tools** section in the sidebar (visible only when connected to the Miyapad backend server):
+
+| Setting | What it does |
+|---|---|
+| **Compression Level** | Speed vs. compression ratio (1–22). Levels 1–3 are fast and good for real-time use (default: 3). Levels 4–11 balance speed and size. Level 22 gives maximum compression but is very slow. |
+| **Samples Ratio** | Percentage of records sampled to train the compression dictionary (1–100). Higher values can improve compression but may cause errors on small databases. |
+| **Enable** | Activates transparent compression with your chosen settings (only shown if compression isn't already active). |
+| **Update** | Applies new compression level or samples ratio to the existing configuration. |
+
+To view the current compression configuration for each table, click **Show Configs**.
+
+---
+
+## Database Maintenance
+
+The server provides several tools to maintain your database, all accessible from the **Database Tools** section in the sidebar.
+
+### VACUUM
+
+Click the **VACUUM** button to reclaim unused space. This rebuilds the database file from scratch, discarding deleted records and compacting the storage. A confirmation dialog appears before running.
+
+### Incremental Maintenance
+
+Zstandard compression uses dictionaries that need periodic retraining. The server automatically runs incremental maintenance every 5 minutes in the background, but you can also trigger it manually:
+
+| Button | What it does |
+|---|---|
+| **Full Maintenance** | Trains compression dictionaries on all table data with full database load. |
+| **Single Item** | Trains on a single item only, minimal database load. |
+| **Custom** | Lets you set a duration limit (in seconds) and a database load factor (0.0–1.0). |
+
+---
+
+## Auto-Backup
+
+The server can automatically create periodic backups of the SQLite database. Backups are created using SQLite's `VACUUM INTO` command, which produces a clean, compacted copy without taking the server offline.
+
+**How backups work:**
+
+- Backups run at a configurable interval (every 30 minutes by default).
+- Each backup is saved as a **gzip-compressed file** named `web-session-storage.db.<YYYYMMDDHHmmss>.backup.gz`.
+- If the database hasn't changed since the last backup, the backup is skipped.
+- Old backups beyond the configured keep count are automatically removed.
+
+**Controlling backups (CLI flags):**
+
+| Flag/Env Variable | Default | What it does |
+|---|---|---|
+| `--noBackup` / `MIYAPAD_NO_BACKUP` | off | Disable automatic backups entirely |
+| `--backupInterval` / `MIYAPAD_BACKUP_INTERVAL` | 30 | Minutes between backups |
+| `--backupKeep` / `MIYAPAD_BACKUP_KEEP` | 10 | Number of backups to keep |
+| `--backupDir` / `MIYAPAD_BACKUP_DIR` | `./backups` | Directory to store backup files |
+
+Example — keep 20 backups, check every hour:
+```bash
+node server.js --backupInterval 60 --backupKeep 20
+```
+
+---
+
+## Server-Side Tokenization
+
+By default, Miyapad estimates token counts in the browser using a rough character-based heuristic if the backend doesn't provide a tokenize endpoint. When the server is running, you can enable **server-side tokenization** to get accurate token counts using a real HuggingFace tokenizer loaded on the server.
+
+### How to enable it
+
+1. Open **Preferences** (gear icon top right of editor).
+2. Switch to the **Server** tab.
+3. Check **Use server-side tokenization**.
+4. Select a tokenizer model from the dropdown (the server scans `server/tokenizers/` for available tokenizers).
+5. Click the refresh button to rescan the tokenizers directory.
+
+The status line below the dropdown shows which tokenizer is loaded, or an error message if loading failed. The selected tokenizer is saved and restored automatically when the server restarts.
+
+### What it affects
+
+When enabled, all of the following use the server tokenizer instead of the browser estimator:
+
+- Token count shown in the sidebar
+- Token counters in the **Context** modal (Memory, Author's Note, World Info)
+- Tokenization and color highlighting in the editor
+- Token ID lookups in the **Logit Bias** modal
+
+### Adding your own tokenizers
+
+To add a new tokenizer:
+
+1. Create a subdirectory under `server/tokenizers/` on the server (e.g., `server/tokenizers/my-model/`).
+2. Place a `tokenizer.json` file (HuggingFace format) inside it.
+3. Click the refresh button in the Preferences > Server tab — the new tokenizer appears in the dropdown.
+
+No server restart is needed if the directory was created before the first scan.
+
+### Requirements
+
+Server-side tokenization requires the `@huggingface/tokenizers` npm package (installed with `npm install` in the `server/` directory).
+
+---
+
+## Proxy
+
+The server automatically proxies all API calls to your LLM backend. When Miyapad detects it's running on the server endpoint, it sends requests through the server rather than directly from the browser. This avoids CORS issues and keeps your API keys secure.
+
+There is also a **`/proxy-image`** endpoint for fetching external images (used for screenshot backgrounds and model avatars). Both proxies block requests to private network addresses as a security measure.
+
+No extra configuration is needed — the proxy is automatic.
+
+---
+
+## Related Pages
+
+- [[Getting-Started]] — Installing and running the backend server
+- [[Backends]] — Supported AI backends and proxy behavior
+- [[Preferences]] — The Server tab in Preferences
+- [[Keyboard-Shortcuts]] — Keyboard shortcuts reference
