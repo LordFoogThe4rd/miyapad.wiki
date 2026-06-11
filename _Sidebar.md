@@ -9,6 +9,7 @@
 - [[Instruct-Templates]]
 - [[Context]]
 - [[Sessions]]
+- [[Connection-Manager]]
 
 **Customization**
 - [[Themes]]

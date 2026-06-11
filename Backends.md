@@ -63,7 +63,7 @@ Any API that speaks the OpenAI Text Completions or Chat Completions protocol. Th
 - **URL:** Fixed to `https://api.deepseek.com` (read-only, managed automatically)
 - **API Key:** Required (sent as `Bearer` token). If rejected, the field turns red and shows a warning. 429 errors indicate insufficient quota.
 - **Model selection:** Type or pick from the auto-fetched model list via `/v1/models`. Defaults to `deepseek-v4-flash` if no model is entered.
-- **Chat Completions API:** Toggle between `/v1/chat/completions` and `/v1/beta/completions` (FIM). Defaults to chat completions when switching to DeepSeek.
+- **Chat Completions API:** Toggle between `/chat/completions` and `/beta/completions` (FIM).
 - **Max Tokens:** `-1` defaults to 1024
 - **Grammar:** Uses EBNF format (see [Extended Backus–Naur form](https://en.wikipedia.org/wiki/Extended_Backus%E2%80%93Naur_form)).
 - **Token counting:** Not supported — token counts are skipped for author's note, memory, and world info.
@@ -86,6 +86,16 @@ Any API that speaks the OpenAI Text Completions or Chat Completions protocol. Th
 Generation on AI Horde is asynchronous — your request enters a queue. Miyapad shows your queue position and processing status while you wait.
 
 See [[AI-Horde]] for detailed usage.
+
+---
+
+## Connection Presets
+
+You can save your backend configuration as a reusable **connection preset** via the Connection Manager. Each preset stores the endpoint URL, API type, API key, model, and API-specific settings (strict mode, chat API toggle, post-sampling probs, etc.).
+
+Once saved, presets appear in the **Connection Preset** dropdown in the sidebar. Selecting a preset immediately applies all its settings. Each session remembers which preset is selected, so switching sessions also switches to the right connection.
+
+See [[Connection-Manager]] for full details.
 
 ---
 
@@ -166,6 +176,7 @@ See [[Getting-Started]] for download and setup instructions.
 ## Related Pages
 
 - [[Getting-Started]] — First-time setup and connecting to a backend
+- [[Connection-Manager]] — Saving and switching between connection presets
 - [[AI-Horde]] — Detailed AI Horde usage
 - [[Generation]] — Sampling parameters
 - [[Preferences]] — Editor, screenshot, and server settings

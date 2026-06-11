@@ -132,6 +132,8 @@ Click **Export** in the toolbar. A `.json` file named after the current session 
 
 Click **Export All**. A confirmation dialog appears:
 
+> **Note:** Exported sessions no longer include `endpoint` or `endpointAPIKey` fields — these credentials are stripped automatically to prevent accidental credential leaks.
+
 > Warning: This can take a lot of time and space. Be patient if you proceed.
 
 Each session is exported as a separate `.json` file, one download at a time.

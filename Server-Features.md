@@ -11,11 +11,14 @@ When you run the backend server, you get persistent SQLite storage, transparent 
 The server stores all your sessions, templates, and themes in a single SQLite database file (`web-session-storage.db` by default).
 
 | Data | Stored in |
-|---|---|
+|---|---|---|
 | Sessions | `sessions` table |
 | Templates | `templates` table |
 | Themes | `themes` table |
+| Connection presets | `connections` table |
 | Session names and metadata | `names` table |
+
+The database schema is version 4. The `connections` table uses the same zstd compression pattern as the other data tables, with column name `connection_data`.
 
 The database file path can be changed with `--storagePath` or the `MIYAPAD_STORAGE_PATH` environment variable.
 
@@ -23,7 +26,7 @@ The database file path can be changed with `--storagePath` or the `MIYAPAD_STORA
 
 ## Zstd Compression
 
-The server uses the `sqlite-zstd` extension to apply transparent Zstandard compression to the `session_data`, `template_data`, and `theme_data` columns. Compression is enabled automatically when you start the server for the first time — you don't need to configure anything.
+The server uses the `sqlite-zstd` extension to apply transparent Zstandard compression to the `session_data`, `template_data`, `theme_data`, and `connection_data` columns. Compression is enabled automatically when you start the server for the first time — you don't need to configure anything.
 
 You can adjust compression settings from the **Database Tools** section in the sidebar (visible only when connected to the Miyapad backend server):
 
@@ -153,5 +156,6 @@ No extra configuration is needed — the proxy is automatic.
 
 - [[Getting-Started]] — Installing and running the backend server
 - [[Backends]] — Supported AI backends and proxy behavior
+- [[Connection-Manager]] — Connection presets stored in the database
 - [[Preferences]] — The Server tab in Preferences
 - [[Keyboard-Shortcuts]] — Keyboard shortcuts reference
