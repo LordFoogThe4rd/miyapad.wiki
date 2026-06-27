@@ -11,7 +11,7 @@ When you run the backend server, you get persistent SQLite storage, transparent 
 The server stores all your sessions, templates, and themes in a single SQLite database file (`web-session-storage.db` by default).
 
 | Data | Stored in |
-|---|---|---|
+|---|---|
 | Sessions | `sessions` table |
 | Templates | `templates` table |
 | Themes | `themes` table |
