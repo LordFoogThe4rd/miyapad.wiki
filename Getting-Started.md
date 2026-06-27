@@ -46,7 +46,7 @@ The Node.js backend adds **SQLite storage**, **server-side tokenization**, **dat
 
 **On Windows?** Double-click `server/start.bat` instead — it checks for Node.js, installs dependencies, and starts the server.
 
-**CLI options** — you can pass flags to `node server.js` or set environment variables:
+**CLI options** — you can pass flags to `tsx server.ts` or set environment variables:
 
 | Flag | Default | What it does |
 |---|---|---|
@@ -60,7 +60,7 @@ The Node.js backend adds **SQLite storage**, **server-side tokenization**, **dat
 
 Example with a custom port and password:
 ```bash
-node server.js --port 8080 --password mysecret
+tsx server.ts --port 8080 --password mysecret
 ```
 
 ---

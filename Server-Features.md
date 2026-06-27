@@ -98,7 +98,7 @@ The server can automatically create periodic backups of the SQLite database. Bac
 
 Example — keep 20 backups, check every hour:
 ```bash
-node server.js --backupInterval 60 --backupKeep 20
+tsx server.ts --backupInterval 60 --backupKeep 20
 ```
 
 ---
