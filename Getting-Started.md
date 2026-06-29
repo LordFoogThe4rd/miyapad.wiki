@@ -48,15 +48,17 @@ The Node.js backend adds **SQLite storage**, **server-side tokenization**, **dat
 
 **CLI options** — you can pass flags to `tsx server.ts` or set environment variables:
 
-| Flag | Default | What it does |
-|---|---|---|
-| `--port` | 3000 | Port number |
-| `--host` | 0.0.0.0 | Host address |
-| `--login` | anon | HTTP Basic Auth login (only checked if `--password` is set) |
-| `--password` | (none) | Enable password protection |
-| `--noBackup` | off | Disable automatic database backups |
-| `--backupInterval` | 30 | Minutes between backups |
-| `--backupKeep` | 10 | Number of backups to keep |
+| Flag | Env Variable | Default | What it does |
+|---|---|---|---|
+| `--port` | `MIYAPAD_PORT` | 3000 | Port number |
+| `--host` | `MIYAPAD_HOST` | 127.0.0.1 | Host address |
+| `--login` | `MIYAPAD_LOGIN` | anon | HTTP Basic Auth login (only checked if `--password` is set) |
+| `--password` | `MIYAPAD_PASSWORD` | (none) | Enable password protection |
+| `--storagePath` | `MIYAPAD_STORAGE_PATH` | ./web-session-storage.db | Path to the SQLite database file |
+| `--noBackup` | `MIYAPAD_NO_BACKUP` | off | Disable automatic database backups |
+| `--backupInterval` | `MIYAPAD_BACKUP_INTERVAL` | 30 | Minutes between backups |
+| `--backupDir` | `MIYAPAD_BACKUP_DIR` | ./backups | Directory for backups |
+| `--backupKeep` | `MIYAPAD_BACKUP_KEEP` | 10 | Number of backups to keep |
 
 Example with a custom port and password:
 ```bash
