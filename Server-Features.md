@@ -24,6 +24,19 @@ The database file path can be changed with `--storagePath` or the `MIYAPAD_STORA
 
 ---
 
+## Standalone Distribution
+
+When using the standalone distribution (unzip-and-run), the server resolves all paths relative to the Node.js binary:
+- **Frontend assets** (`dist/`) — resolved from the binary location
+- **Tokenizers** (`tokenizers/`) — looked up next to the binary first (see tokenizer section)
+- **sqlite-zstd extension** (`libsqlite_zstd.*`) — resolved relative to the binary in dist mode, falling back to the source layout
+
+The sqlite-zstd extension is **not bundled** in the distribution yet. You must place it in the same directory as the launch script. The launch scripts (`miyapad.sh` / `miyapad.bat`) check for its presence and print a clear error message if it's missing.
+
+See [[Getting-Started]] for download and setup instructions.
+
+---
+
 ## Zstd Compression
 
 The server uses the `sqlite-zstd` extension to apply transparent Zstandard compression to the `session_data`, `template_data`, `theme_data`, and `connection_data` columns. Compression is enabled automatically when you start the server for the first time — you don't need to configure anything.
@@ -130,15 +143,24 @@ When enabled, all of the following use the server tokenizer instead of the brows
 
 To add a new tokenizer:
 
-1. Create a subdirectory under `server/tokenizers/` on the server (e.g., `server/tokenizers/my-model/`).
+1. Create a subdirectory under the tokenizers directory:
+   - Source install: `server/tokenizers/<name>/`
+   - Standalone distribution: `tokenizers/<name>/` (next to the Node binary)
 2. Place a `tokenizer.json` file (HuggingFace format) inside it.
 3. Click the refresh button in the Preferences > Server tab — the new tokenizer appears in the dropdown.
 
 No server restart is needed if the directory was created before the first scan.
 
-### Requirements
+### Tokenizer directory resolution
 
-Server-side tokenization requires the `@huggingface/tokenizers` npm package (installed with `npm install` in the `server/` directory).
+The server looks for tokenizers in the following order:
+1. Alongside the Node.js binary (`tokenizers/` next to `node`/`node.exe`) — used in standalone distribution mode
+2. The current working directory (`./tokenizers/`)
+3. The source layout directory (`server/tokenizers/`)
+
+This means the standalone distribution loads tokenizers from its own `tokenizers/` folder, while source-based installs use `server/tokenizers/` as before.
+
+Server-side tokenization requires the `@huggingface/tokenizers` npm package (installed with `npm install` in the `server/` directory; pre-packaged in the standalone distribution).
 
 ---
 

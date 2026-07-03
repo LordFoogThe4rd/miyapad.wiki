@@ -6,7 +6,7 @@ Miyapad supports **llama.cpp**, **KoboldCpp**, **OpenAI-compatible APIs**, **AI 
 
 ## Quick Start
 
-1. **Open it online** at [lordfoogthe4rd.github.io/miyapad](https://lordfoogthe4rd.github.io/miyapad/) or **download** the latest `miyapad.html` from the [Releases page](https://github.com/LordFoogThe4rd/miyapad/releases/latest) and open it in your browser.
+1. **Open it online** at [lordfoogthe4rd.github.io/miyapad](https://lordfoogthe4rd.github.io/miyapad/), **download** the latest `miyapad.html` from the [Releases page](https://github.com/LordFoogThe4rd/miyapad/releases/latest), or grab the **standalone distribution** (`miyapad-<platform>-x64.{tar.gz,zip}`) for an unzip-and-run server with no Node.js install needed.
 2. **Connect to a backend** — enter your server URL (e.g., `http://127.0.0.1:3000`) in the sidebar and select your API type (llama.cpp, KoboldCpp, OpenAI, DeepSeek, or AI Horde).
 3. **Type a prompt** in the editor and click **Predict** (or press **Ctrl+Enter**).
 4. **Edit and retry** — undo/redo predictions, tweak sampling settings, switch between sessions, all without losing your work.

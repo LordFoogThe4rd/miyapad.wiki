@@ -46,7 +46,18 @@ The Node.js backend adds **SQLite storage**, **server-side tokenization**, **dat
 
 **On Windows?** Double-click `server/start.bat` instead — it checks for Node.js, installs dependencies, and starts the server.
 
-**CLI options** — you can pass flags to `tsx server.ts` or set environment variables:
+### Option 3: Standalone Distribution (Unzip and Run)
+
+The standalone distribution bundles the server, frontend assets, Node.js binary, and production dependencies into a single archive. No Node.js installation or `npm install` needed.
+
+1. **Download** `miyapad-<platform>-x64.{tar.gz,zip}` from the [Releases page](https://github.com/LordFoogThe4rd/miyapad/releases/latest) for your platform.
+2. **Extract** the archive anywhere.
+3. **Place** the sqlite-zstd extension (`libsqlite_zstd.so` / `libsqlite_zstd.dylib` / `sqlite_zstd.dll`) in the same directory.
+4. **Run** `./miyapad.sh` (Linux/macOS) or `miyapad.bat` (Windows).
+
+The folder can be placed anywhere — all paths resolve relative to the Node.js binary.
+
+**CLI options** — you can pass flags to the launch script or set environment variables:
 
 | Flag | Env Variable | Default | What it does |
 |---|---|---|---|
@@ -62,7 +73,8 @@ The Node.js backend adds **SQLite storage**, **server-side tokenization**, **dat
 
 Example with a custom port and password:
 ```bash
-tsx server.ts --port 8080 --password mysecret
+./miyapad.sh --port 8080 --password mysecret   # standalone distribution
+tsx server.ts --port 8080 --password mysecret   # source-based install
 ```
 
 ---
