@@ -29,9 +29,7 @@ The database file path can be changed with `--storagePath` or the `MIYAPAD_STORA
 When using the standalone distribution (unzip-and-run), the server resolves all paths relative to the Node.js binary:
 - **Frontend assets** (`dist/`) — resolved from the binary location
 - **Tokenizers** (`tokenizers/`) — looked up next to the binary first (see tokenizer section)
-- **sqlite-zstd extension** (`libsqlite_zstd.*`) — resolved relative to the binary in dist mode, falling back to the source layout
-
-The sqlite-zstd extension is **not bundled** in the distribution yet. You must place it in the same directory as the launch script. The launch scripts (`miyapad.sh` / `miyapad.bat`) check for its presence and print a clear error message if it's missing.
+- **sqlite-zstd extension** (`libsqlite_zstd.*`) — bundled in the distribution and resolved relative to the binary
 
 See [[Getting-Started]] for download and setup instructions.
 

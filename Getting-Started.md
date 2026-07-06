@@ -52,8 +52,7 @@ The standalone distribution bundles the server, frontend assets, Node.js binary,
 
 1. **Download** `miyapad-<platform>-x64.{tar.gz,zip}` from the [Releases page](https://github.com/LordFoogThe4rd/miyapad/releases/latest) for your platform.
 2. **Extract** the archive anywhere.
-3. **Place** the sqlite-zstd extension (`libsqlite_zstd.so` / `libsqlite_zstd.dylib` / `sqlite_zstd.dll`) in the same directory.
-4. **Run** `./miyapad.sh` (Linux/macOS) or `miyapad.bat` (Windows).
+3. **Run** `./miyapad.sh` (Linux/macOS) or `miyapad.bat` (Windows).
 
 The folder can be placed anywhere — all paths resolve relative to the Node.js binary.
 
