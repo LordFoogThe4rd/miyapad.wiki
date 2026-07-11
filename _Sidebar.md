@@ -20,4 +20,5 @@
 **Reference**
 - [[AI-Horde]]
 - [[Server-Features]]
+- [[Updater]]
 - [[Keyboard-Shortcuts]]

@@ -32,11 +32,12 @@ For step-by-step installation and configuration, see [[Getting-Started]].
 | [[AI-Horde]] | Connecting to the AI Horde crowdsourced GPU network, model browser with ETA/queue/worker stats, multi-model selection, anonymous usage, API keys |
 | [[Preferences]] | The Settings modal — Editor tab (font size, spell check, sidebar, token display), Screenshot tab (background, fonts, colors), Server tab (server-side tokenization) |
 | [[Server-Features]] | Features only available with the Node.js backend — SQLite storage, Zstd compression, database maintenance (vacuum/zstd maintenance), auto-backup, server-side tokenization |
+| [[Updater]] | Checking for updates, version info, and upgrade scripts for server distributions |
 | [[Keyboard-Shortcuts]] | Complete reference table of all keyboard shortcuts |
 
 ## Related Pages
 
 - [[Backends]] → [[AI-Horde]], [[Generation]]
 - [[Editor]] → [[Chat-Mode]], [[Instruct-Templates]]
-- [[Server-Features]] → [[Preferences]]
+- [[Server-Features]] → [[Updater]] → [[Preferences]]
 - [[Context]] → [[Sessions]]
