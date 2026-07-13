@@ -1,10 +1,20 @@
 # Preferences
 
-The Preferences modal is where you tweak Miyapad's behavior and appearance — editor display, screenshots, and server-side tokenization. Open it by clicking the gear icon (top-left of the editor or from the sidebar).
+The Preferences modal is where you tweak Miyapad's behavior and appearance — language, editor display, screenshots, and server-side tokenization. Open it by clicking the gear icon (top-left of the editor or from the sidebar).
 
-Preferences has three tabs: **Editor**, **Screenshot**, and **Server** (Server only appears when connected to a Miyapad backend).
+Preferences has four tabs: **General**, **Editor**, **Screenshot**, and **Server** (Server only appears when connected to a Miyapad backend).
 
 Some global settings (backends, sampling, themes, sessions) are managed from the sidebar instead. See the related pages at the bottom of this page for links.
+
+---
+
+## General Tab
+
+### Language
+
+| Setting | Type | Default | What it does |
+|---|---|---|---|
+| **Language** | Dropdown | (browser language or English) | Switches the UI language. Each language is shown in its own script (e.g. "English", "日本語"). The dropdown contains every registered locale — see [[Localization]] for how to add a new language, or to help translate. Your choice is remembered on next launch. |
 
 ---
 
@@ -123,6 +133,7 @@ For more on server features, see [[Server-Features]].
 
 ## Related Pages
 
+- [[Localization]] — Adding or contributing a UI language
 - [[Editor]] — Using the editor, token highlighting, probability display
 - [[Themes]] — Changing fonts, colors, and CSS themes
 - [[Screenshots]] — How to capture and use styled screenshots

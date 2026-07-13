@@ -19,6 +19,7 @@
 
 **Reference**
 - [[AI-Horde]]
+- [[Localization]]
 - [[Server-Features]]
 - [[Updater]]
 - [[Keyboard-Shortcuts]]
