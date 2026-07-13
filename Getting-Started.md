@@ -108,7 +108,7 @@ For OpenAI's own API or Together AI, just enter their endpoint URL and your API 
 
 ### DeepSeek
 
-Select **API: DeepSeek**. The server URL is fixed to `https://api.deepseek.com` (read-only). You must enter a valid DeepSeek API key. Chat completions (`/v1/chat/completions`) is enabled by default, with FIM completions available via `/v1/beta/completions`.
+Select **API: DeepSeek**. The server URL is fixed to `https://api.deepseek.com` (read-only). You must enter a valid DeepSeek API key.
 
 ### AI Horde
 
