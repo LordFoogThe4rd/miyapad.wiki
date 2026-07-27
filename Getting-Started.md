@@ -56,6 +56,10 @@ The standalone distribution bundles the server, frontend assets, Node.js binary,
 
 The folder can be placed anywhere — all paths resolve relative to the Node.js binary.
 
+### Option 4: Docker
+
+Run Miyapad in a container with persistent storage. See [[Docker]] for full instructions.
+
 **CLI options** — you can pass flags to the launch script or set environment variables:
 
 | Flag | Env Variable | Default | What it does |
