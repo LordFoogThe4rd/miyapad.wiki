@@ -10,6 +10,36 @@ Some samplers only appear for certain backends (see [[Backends]] for API types).
 
 ---
 
+## Sampler Presets
+
+Instead of dialing in every parameter by hand, you can save the entire current sampling configuration as a named **sampler preset** and re-apply it with one click.
+
+### Saving and Applying
+
+In the sidebar's **Sampling** section, the first row is a preset dropdown:
+
+- **Custom** — no preset applied; your current parameter values are used as-is.
+- **Save** — captures the current values (parameters plus which samplers are enabled) into a new preset and selects it.
+- **Manage** (gear icon) — opens the **Sampler Presets** manager modal.
+
+Selecting a preset immediately overwrites every sampling parameter — temperature, DynaTemp, top-k, top-p, min-p, typical-p, tfs-z, repetition/presence/frequency penalties, mirostat, XTC, DRY, banned strings, seed, max predict tokens, ignore EOS, and grammar — as well as the sampler on/off toggles.
+
+### The Manager Modal
+
+From the manager you can:
+
+- **Add New** — create a preset from the current settings, then rename, clone, enable/disable, or delete presets. The currently active preset can't be deleted or disabled.
+- **Export** a single preset or **Export All** as JSON files, or **Copy to Clipboard** to share.
+- **Import** presets from a JSON file or the clipboard. Formats are auto-detected: NovelAI presets (with `presetVersion`), SillyTavern presets (`samplers` / `sampler_priority`), or native Miyapad presets. Batch imports are isolated per entry, so one malformed preset doesn't discard the rest.
+
+> Presets are stored in your browser's IndexedDB. The feature is experimental — export regularly as a backup and report any issues.
+
+### Missing Presets
+
+If the selected preset is deleted or disabled, the dropdown falls back to **Custom** instead of silently applying stale settings.
+
+---
+
 ## Understanding the Sampling Chain
 
 When the model generates a token, it first assigns a probability to every possible next token in its vocabulary. The sampling chain then applies your chosen samplers one after another to reshape those probabilities before picking one. Each filter narrows or reweights the candidate pool. The order matters, but Miyapad handles that internally — you just toggle which ones you want active.

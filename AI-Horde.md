@@ -63,7 +63,7 @@ AI Horde supports most of the same samplers as KoboldCpp:
 
 DynaTemp is the only sidebar parameter hidden for AI Horde. Other controls like XTC, DRY, and Grammar remain available where supported.
 
-When AI Horde is selected, the following sidebar controls are also removed (they have no effect on the horde API): Token Streaming, Disable Logprobs, and Prediction Preview. The API Key field moves into the **AI Horde Settings** modal instead.
+When AI Horde is selected, the following sidebar controls are also removed (they have no effect on the horde API): Token Streaming and Disable Logprobs. The API Key field moves into the **AI Horde Settings** modal instead.
 
 See [[Generation]] for detailed explanations of each parameter.
 

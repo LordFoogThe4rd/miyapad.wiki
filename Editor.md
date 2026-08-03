@@ -6,12 +6,12 @@ The editor is the large text area in the center of the screen. It's where you wr
 
 ## The Text Area
 
-At its simplest, the editor is a plain text box. You can:
+The editor is built on the **ProseMirror** engine, so it handles long documents, selection, and editing smoothly. You can:
 
 - Type or paste prompt text
 - Select, copy, cut, and paste normally
-- Undo/redo your own edits with **Ctrl+Z** / **Ctrl+Y**
-- Resize the editor by dragging its left or right edge — the cursor changes to a resize icon when you're over the edge
+- Undo/redo your own edits and generations with **Ctrl+Z** / **Ctrl+Y**
+- Resize the editor by dragging its left or right edge — the cursor changes to a resize icon when you're over the edge. The width is remembered across sessions
 
 By default, the editor comes pre-filled with a sample prompt so you can start generating right away.
 
@@ -51,6 +51,8 @@ Search for exact text. Example:
 - **Search:** `Miku`
 - **Replace:** `Rin`
 - Every occurrence of "Miku" becomes "Rin".
+
+You can type `\n` in the replace field to insert a newline.
 
 ### RegEx Mode
 
@@ -128,25 +130,6 @@ Clicking a candidate token also scrolls the overlay to show the current token.
 
 ---
 
-## Prompt Preview
-
-When **Prediction Preview** is enabled in the sidebar (under Parameters), the editor shows a dimmed "preview" of what the model would generate next, right after your cursor. This preview updates in real-time and fades in as the model predicts.
-
-### Using the Preview
-
-- **Press Tab** to accept the entire preview and append it to your prompt.
-- **Press Ctrl+→** to accept the preview one word at a time.
-- **Press Esc** to dismiss the preview and generate a new one on your next idle moment.
-
-### Preview Settings
-
-- **Prediction Preview** checkbox in the sidebar — enable or disable the feature (requires token highlighting to be on).
-- **Max Preview Tokens** — set how many tokens the model should preview (default is reasonable for most use cases). The preview stops early if it hits a stopping condition.
-
-> The preview only works with non-chat, non-FIM (fill-in-the-middle) prompts.
-
----
-
 ## Markdown Preview
 
 Toggle the **Markdown Preview split view** by clicking the split-window icon on the left edge of the editor. The preview pane shows a rendered HTML version of your prompt text on the right side, scrolling in sync with the editor.
@@ -202,13 +185,11 @@ Along the left edge of the editor, you'll find four icon buttons:
 | Shortcut | Action |
 |---|---|
 | **Ctrl+Enter** / **Shift+Enter** | Predict (generate) |
-| **Escape** | Cancel generation / dismiss prompt preview |
-| **Ctrl+Z** / **Shift+Z** | Undo |
+| **Escape** | Cancel generation |
+| **Ctrl+Z** / **Shift+Z** | Undo — reverts your own edits or the last generation |
 | **Ctrl+Y** / **Shift+Y** | Redo |
 | **Ctrl+R** / **Shift+R** | Undo and predict (regenerate) |
 | **Ctrl+F** / **Shift+F** | Open search & replace |
 | **Ctrl+P** / **⌘+P** | Quick switcher |
-| **Tab** | Accept prompt preview |
-| **Ctrl+→** | Accept prompt preview one word at a time |
 
 For the full list, see [[Keyboard-Shortcuts]].

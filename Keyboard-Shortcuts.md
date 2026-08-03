@@ -7,12 +7,10 @@ This page lists every keyboard shortcut available in Miyapad.
 | Shortcut | Action | Context |
 |---|---|---|
 | **Ctrl+Enter** / **Shift+Enter** | Start generation (predict) | Global |
-| **Escape** | Stop generation / Dismiss prompt preview | Global |
-| **Tab** | Accept entire prompt preview | Global |
-| **Ctrl+Right Arrow** | Accept prompt preview one word at a time | Global |
+| **Escape** | Stop generation | Global |
 | **Ctrl+R** / **Shift+R** | Undo last generation and restart from that point | Global |
-| **Ctrl+Z** / **Shift+Z** | Undo last undo point (generation boundary) | Global |
-| **Ctrl+Y** / **Shift+Y** / **Ctrl+Shift+Z** | Redo last undone generation | Global |
+| **Ctrl+Z** / **Shift+Z** | Undo last undo point (a generation boundary or one of your own edits) | Global |
+| **Ctrl+Y** / **Shift+Y** / **Ctrl+Shift+Z** | Redo last undone change | Global |
 | **Ctrl+E** / **Shift+E** | Stop text-to-speech playback | Global |
 | **Ctrl+F** / **Shift+F** | Open Search & Replace widget | Global |
 | **Ctrl+P** | Open session Quick Switcher | Global |
