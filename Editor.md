@@ -130,11 +130,16 @@ Clicking a candidate token also scrolls the overlay to show the current token.
 
 ---
 
-## Markdown Preview
+## Markdown Mode
 
-Toggle the **Markdown Preview split view** by clicking the split-window icon on the left edge of the editor. The preview pane shows a rendered HTML version of your prompt text on the right side, scrolling in sync with the editor.
+Toggle **Markdown Mode** by clicking the split-window icon on the left edge of the editor. This switches the editor between two modes:
 
-This is useful for writing formatted prompts where you want to check the rendered output (headings, lists, code blocks, etc.).
+- **Source** (default) — plain text, no styling.
+- **Wysiwyg** — the same markdown source, styled in place: headings, **bold**, *italics*, ~~strikethrough~~, blockquotes, lists, tables, and horizontal rules render with their formatting while you type.
+
+Nothing is hidden or rewritten — the underlying text is still plain markdown, and the markers (`#`, `**`, `- `, etc.) stay visible so the caret and your selection behave exactly as they do in source mode. Constructs not in the list above (code fences, links, inline code) are left unstyled.
+
+This is useful for writing formatted prompts where you want to see the formatting take shape without leaving the editor.
 
 ---
 
@@ -175,7 +180,7 @@ Along the left edge of the editor, you'll find four icon buttons:
 |---|---|
 | ⚙ | Open **Preferences** (same as the sidebar's settings button) |
 | 🔍 | Open **Search & Replace** (Ctrl+F) |
-| ⊞ | Toggle **Markdown Preview** split view |
+| ⊞ | Toggle **Markdown Mode** (wysiwyg) |
 | 📷 | Take a **styled screenshot** of the current selection (see [[Screenshots]]) |
 
 ---

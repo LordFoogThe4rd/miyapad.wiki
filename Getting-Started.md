@@ -65,7 +65,7 @@ Run Miyapad in a container with persistent storage. See [[Docker]] for full inst
 | Flag | Env Variable | Default | What it does |
 |---|---|---|---|
 | `--port` | `MIYAPAD_PORT` | 3000 | Port number |
-| `--host` | `MIYAPAD_HOST` | 127.0.0.1 | Host address |
+| `--host` | `MIYAPAD_HOST` | 127.0.0.1 | Additional host address to listen on |
 | `--login` | `MIYAPAD_LOGIN` | anon | HTTP Basic Auth login (only checked if `--password` is set) |
 | `--password` | `MIYAPAD_PASSWORD` | (none) | Enable password protection |
 | `--storagePath` | `MIYAPAD_STORAGE_PATH` | ./web-session-storage.db | Path to the SQLite database file |
@@ -79,6 +79,8 @@ Example with a custom port and password:
 ./miyapad.sh --port 8080 --password mysecret   # standalone distribution
 tsx server.ts --port 8080 --password mysecret   # source-based install
 ```
+
+> **Note:** The server always listens on `127.0.0.1`, regardless of `--host`. Setting `--host` to anything other than `127.0.0.1`, `localhost`, or `0.0.0.0` adds a *second* listener on that address (e.g. a LAN IP), so it's accessible from other devices without dropping local access. Use `--host 0.0.0.0` to listen on all interfaces instead of adding a second one. If you expose Miyapad beyond localhost, set `--password` too.
 
 ---
 

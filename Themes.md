@@ -111,7 +111,7 @@ Restores all four built-in themes (Serif Dark, Monospace Dark, NockoffAI, E-Read
 
 The **Font size multiplier** in **Preferences → Editor** (a slider from 0.5 to 5, default 1.0) scales all text in the editor proportionally. It multiplies the base font size set by the current theme.
 
-For example, if the theme sets `font-size: 16px` and you set the multiplier to 1.5, editor text renders at 24px. This affects the prompt editor, the token overlay, and the markdown preview pane.
+For example, if the theme sets `font-size: 16px` and you set the multiplier to 1.5, editor text renders at 24px. This affects the prompt editor, the token overlay, and markdown mode's styled text.
 
 ---
 
@@ -123,23 +123,13 @@ When attached, both the editor and sidebar are centered together as a block, ins
 
 ---
 
-## Markdown Preview
+## Markdown Mode
 
-To see a rendered HTML preview of your prompt text, click the split-view icon on the left edge of the editor.
-
-When the markdown preview is open:
-- A second pane appears to the right of the editor showing rendered HTML.
-- The preview updates in real-time as you type.
-- Both panes scroll in sync.
-- The editor stretches to fill the available width.
-
-On mobile, the preview pane is limited to 50% viewport height and appears below the editor.
-
-Toggle the preview off by clicking the split-view icon again.
+Click the split-view icon on the left edge of the editor to toggle **Markdown Mode**, which styles headings, bold/italics, blockquotes, lists, tables, and horizontal rules in place as you type — no separate preview pane. See [[Editor]] for details.
 
 ---
 
 ## Related Pages
 
-- [[Editor]] — Using the markdown preview, font/size settings, spell check
+- [[Editor]] — Using markdown mode, font/size settings, spell check
 - [[Preferences]] — Font size, sidebar attachment, and other theme-related settings in the Preferences modal
