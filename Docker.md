@@ -10,7 +10,7 @@ Run Miyapad in a Docker container with persistent storage. This is the easiest w
    ```bash
    cp server/.env.example server/.env
    ```
-   Edit `server/.env` and set a strong password for `MIYAPAD_PASSWORD`. Also add `MIYAPAD_HOST=0.0.0.0` — the server only listens on `127.0.0.1` by default (see [[Getting-Started]]), which is unreachable from outside the container, so this is required for the port mapping to work.
+   Edit `server/.env` and set a strong password for `MIYAPAD_PASSWORD`.
 
 2. **Start the server:**
    ```bash
@@ -44,7 +44,7 @@ Copy `server/.env.example` to `server/.env` and configure:
 
 | Variable | Description |
 |---|---|
-| `MIYAPAD_HOST` | Set to `0.0.0.0` so the server is reachable from outside the container — it binds to `127.0.0.1` only by default |
+| `MIYAPAD_HOST` | Set to `0.0.0.0` so the server is reachable from outside the container — it binds to `127.0.0.1` only by default. Already set in `.env.example`; only relevant if you remove it |
 | `MIYAPAD_LOGIN` | Username for authentication |
 | `MIYAPAD_PASSWORD` | **Set a strong password** — anyone with access can store/load sessions and proxy requests |
 | `MIYAPAD_STORAGE_PATH` | SQLite database path (default: `/storage/web-session-storage.db`) |
