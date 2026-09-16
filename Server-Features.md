@@ -16,9 +16,11 @@ The server stores all your sessions, templates, and themes in a single SQLite da
 | Templates | `templates` table |
 | Themes | `themes` table |
 | Connection presets | `connections` table |
+| Sampler presets | `samplerpresets` table |
+| Session version history | `sessionhistory` table |
 | Session names and metadata | `names` table |
 
-The database schema is version 4. The `connections` table uses the same zstd compression pattern as the other data tables, with column name `connection_data`.
+The database schema is version 4. The `connections`, `samplerpresets`, and `sessionhistory` tables use the same zstd compression pattern as the other data tables, with column names `connection_data`, `sampler_preset_data`, and `history_data`. `sessionhistory` is created at every start instead of in a schema migration, so existing databases get it without a version bump.
 
 The database file path can be changed with `--storagePath` or the `MIYAPAD_STORAGE_PATH` environment variable.
 
@@ -37,7 +39,7 @@ See [[Getting-Started]] for download and setup instructions.
 
 ## Zstd Compression
 
-The server uses the `sqlite-zstd` extension to apply transparent Zstandard compression to the `session_data`, `template_data`, `theme_data`, and `connection_data` columns. Compression is enabled automatically when you start the server for the first time — you don't need to configure anything.
+The server uses the `sqlite-zstd` extension to apply transparent Zstandard compression to the `session_data`, `template_data`, `theme_data`, `connection_data`, `sampler_preset_data`, and `history_data` columns. Compression is enabled automatically when you start the server for the first time — you don't need to configure anything.
 
 You can adjust compression settings from the **Database Tools** section in the sidebar (visible only when connected to the Miyapad backend server):
 

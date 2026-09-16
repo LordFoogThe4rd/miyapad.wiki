@@ -25,12 +25,12 @@ For step-by-step installation and configuration, see [[Getting-Started]].
 | [[Chat-Mode]] | Chat vs completion mode, the Chat Completions API, conversation workflow, how to apply a chat template to existing text |
 | [[Instruct-Templates]] | What instruct templates are, the built-in list (Alpaca, ChatML, Llama 3, Mistral, etc.), creating/editing/renaming/deleting templates, FIM (Fill-in-the-Middle) templates, import/export, restoring defaults |
 | [[Context]] | Persistent context features — Memory, Author's Note, World Info (Lorebook). Adding entries, activation keys, search range, import/export (SillyTavern), context view modal, context ordering template, context playground |
-| [[Sessions]] | Working with sessions: creating, renaming, deleting, the Quick Switcher (Ctrl+P), pinning, tags (with AND/OR/NOT operators and wildcards), sorting, import/export, cloning, exporting prompts |
+| [[Sessions]] | Working with sessions: creating, renaming, deleting, the Quick Switcher (Ctrl+P), pinning, tags (with AND/OR/NOT operators and wildcards), sorting, import/export, cloning, exporting prompts, saved versions you can restore |
 | [[Themes]] | Built-in themes (Serif Dark, Monospace Dark, NockoffAI, E-Reader), the theme manager (rename/duplicate/create/delete), custom CSS, import/export, font selection, font size, view transition animations, sidebar attachment |
 | [[TTS]] | Text-to-speech: enabling/disabling, voice selection, pitch/rate/volume, speaking user inputs, intelligent chunking, filtering special tokens, stop shortcut (Ctrl+E) |
 | [[Screenshots]] | Styled quote screenshots — how to capture, all customization options (background image/color, fonts, avatar, metadata toggles) |
 | [[AI-Horde]] | Connecting to the AI Horde crowdsourced GPU network, model browser with ETA/queue/worker stats, multi-model selection, anonymous usage, API keys |
-| [[Preferences]] | The Settings modal — Editor tab (font size, spell check, sidebar, token display), Screenshot tab (background, fonts, colors), Server tab (server-side tokenization) |
+| [[Preferences]] | The Settings modal — General tab (language), Editor tab (font size, spell check, sidebar, token display), Screenshot tab (background, fonts, colors), Version History tab (how many versions to keep, when to save one), Server tab (server-side tokenization) |
 | [[Server-Features]] | Features only available with the Node.js backend — SQLite storage, Zstd compression, database maintenance (vacuum/zstd maintenance), auto-backup, server-side tokenization |
 | [[Updater]] | Checking for updates, version info, and upgrade scripts for server distributions |
 | [[Keyboard-Shortcuts]] | Complete reference table of all keyboard shortcuts |

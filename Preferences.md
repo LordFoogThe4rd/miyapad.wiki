@@ -1,8 +1,8 @@
 # Preferences
 
-The Preferences modal is where you tweak Miyapad's behavior and appearance — language, editor display, screenshots, and server-side tokenization. Open it by clicking the gear icon (top-left of the editor or from the sidebar).
+The Preferences modal is where you tweak Miyapad's behavior and appearance — language, editor display, screenshots, session version history, and server-side tokenization. Open it by clicking the gear icon (top-left of the editor or from the sidebar).
 
-Preferences has four tabs: **General**, **Editor**, **Screenshot**, and **Server** (Server only appears when connected to a Miyapad backend).
+Preferences has five tabs: **General**, **Editor**, **Screenshot**, **Version History**, and **Server** (Server only appears when connected to a Miyapad backend).
 
 Some global settings (backends, sampling, themes, sessions) are managed from the sidebar instead. See the related pages at the bottom of this page for links.
 
@@ -107,6 +107,18 @@ All options for styling quote-image captures of your prompt text.
 | **Model Avatar URL (square preferred)** | Text input | (empty) | URL of an image to display in the footer next to the model name. If empty, a blank placeholder circle is shown instead. |
 
 For the full workflow and tips on capturing screenshots, see [[Screenshots]].
+
+---
+
+## Version History Tab
+
+How often Miyapad saves versions of a session, and how many it keeps. See [[Sessions]] for browsing and restoring them.
+
+| Setting | Type | Default | What it does |
+|---|---|---|---|
+| **Versions kept per session** | Number input (min 1) | 30 | How many versions each session holds on to. The oldest ones go as new ones come in. Lower this and the extras go the next time that session is versioned. |
+| **Version before deleting (characters)** | Number input (min 1) | 100 | Delete or replace at least this many characters of the prompt at once and Miyapad saves the text first. |
+| **Save a version before each generation** | Checkbox | Off | Saves a version every time you generate, on top of the ones Miyapad already saves on its own. |
 
 ---
 

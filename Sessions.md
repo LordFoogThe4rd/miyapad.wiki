@@ -152,6 +152,45 @@ Cloning is useful for experimenting: try different settings or prompt edits on t
 
 ---
 
+## Version History
+
+Miyapad saves versions of a session as you work, so you can go back to an earlier draft hours or days later, long after undo has run out. It covers the edit you regret and the generation that ate half your prompt.
+
+### What a Version Contains
+
+A version holds the session's **prompt**, **Memory**, **Author's Note**, and **World Info**. It leaves out your settings, sampler values, connection details, API keys, the session name and its tags, so restoring one never changes any of those. The probability data behind generated tokens isn't saved either, which keeps versions small.
+
+### When a Version Is Saved
+
+You don't have to do anything. Miyapad saves one:
+
+| Trigger | Listed as | When |
+|---|---|---|
+| Opening a session | **Opened** | Every time you switch to a session. If you closed the tab in the middle of writing, this catches that work before anything new goes over it |
+| A pause after editing | **Edited** | A minute after you stop changing the prompt, memory, author's note, or world info. Switch away sooner and it's saved right then |
+| A big deletion | **Before deletion** | You delete or replace at least 100 characters of the prompt at once (you can change the size) |
+| Starting a generation | **Before generation** | Only if you turn it on. Off by default |
+| Replacing with a version | **Before restore** | What's in the session now is saved before the older version goes over it |
+
+If nothing has changed since the last version, no new one is saved. Each session keeps its 30 most recent versions and drops the older ones as new ones come in.
+
+You can change all three of those numbers in **Preferences → Version History**.
+
+### Browsing and Restoring
+
+Open the Sessions modal and click **History**. Versions are listed newest first, with when it was saved, what prompted it, how many words it had, and the tail end of the text so you can tell one from another.
+
+| Button | What it does |
+|---|---|
+| **Restore as new** | Makes a new session from that version, named `<session name> (<version timestamp>)`, and opens it. Your current session is left alone. |
+| **Replace current** | Puts that version's prompt, memory, author's note, and world info into this session. What's there now is saved as a version first, so you can walk it back from the same list. |
+
+Both buttons are greyed out while a generation is running.
+
+Versions are stored with your sessions, in the browser or on the backend server if you use one, and they're compressed the same way. Deleting a session deletes its versions with it.
+
+---
+
 ## Server-Side Sessions
 
 If you are using the Node.js backend, sessions are stored in SQLite (via IndexedDB on the client, synced to the server). All session operations work the same way — creating, renaming, deleting, tagging, pinning, and switching are identical whether you are using the standalone HTML file or the backend.
