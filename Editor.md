@@ -134,12 +134,25 @@ Clicking a candidate token also scrolls the overlay to show the current token.
 
 Toggle **Markdown Mode** by clicking the split-window icon on the left edge of the editor. This switches the editor between two modes:
 
-- **Source** (default) — plain text, no styling.
-- **Wysiwyg** — the same markdown source, styled in place: headings, **bold**, *italics*, ~~strikethrough~~, blockquotes, lists, tables, and horizontal rules render with their formatting while you type.
+- **Source** (default): plain text, no styling.
+- **Wysiwyg**: the same markdown, styled in place while you type. Headings, **bold**, *italics*, ~~strikethrough~~, blockquotes, lists, tables, horizontal rules, `inline code`, and links all get their formatting.
 
-Nothing is hidden or rewritten — the underlying text is still plain markdown, and the markers (`#`, `**`, `- `, etc.) stay visible so the caret and your selection behave exactly as they do in source mode. Constructs not in the list above (code fences, links, inline code) are left unstyled.
+Useful for writing a formatted prompt and seeing it take shape without leaving the editor.
 
-This is useful for writing formatted prompts where you want to see the formatting take shape without leaving the editor.
+### Hidden Markers
+
+Wysiwyg mode also hides the markup itself, the way a live preview does. It comes back when the caret reaches it, so you can still edit it:
+
+| Markup | Comes back when |
+|---|---|
+| Line markers: `#`, `> `, `- `, the `---` of a rule | The caret is anywhere on that line |
+| Inline markers: `**`, `*`, `~~`, backticks, a link's `[` and `](url)` | The caret is inside the text they wrap |
+
+The innermost construct wins. Put the caret in the bold part of `# Heading **bold** tail` and the asterisks come back while the `#` stays hidden and the line stays heading-sized; move it to `tail` and that reverses.
+
+The characters are only hidden, never removed. The document is still the markdown you typed, so offsets, undo, token highlighting, and the clipboard behave the same in both modes: copy a styled paragraph and you get markdown back.
+
+Constructs outside the list above (code fences, images) lex normally but are left unstyled. Setext headings (a title with `=====` under it) keep their underline visible, because a line hidden in full can't be clicked or arrowed into to bring it back.
 
 ---
 

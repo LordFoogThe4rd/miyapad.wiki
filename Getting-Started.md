@@ -23,7 +23,7 @@ That's it. The app runs entirely in the browser with no server needed. Your sess
 
 The Node.js backend adds **SQLite storage**, **server-side tokenization**, **database backups**, and **Zstd compression**. All features work, and your data persists across browsers and devices.
 
-**Prerequisites:** [Node.js](https://nodejs.org/) (version 18 or later).
+**Prerequisites:** [Node.js](https://nodejs.org/) version 22 or later, which is what `better-sqlite3` needs. Releases are built on Node 24.
 
 1. **Install frontend dependencies** (from the project root):
    ```bash

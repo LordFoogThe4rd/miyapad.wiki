@@ -191,6 +191,34 @@ Versions are stored with your sessions, in the browser or on the backend server 
 
 ---
 
+## Statistics
+
+Open the Sessions modal and click **Statistics** to see what a session has added up to: how much the model wrote, how much you wrote, and how long generating took. The counters run for the life of the session, not for this sitting.
+
+The modal has two halves. **This session** covers the one you have open, with its name, creation date, and last-modified date under the counters. **All sessions** adds the same counters across every session you have, with the session count.
+
+| Counter | What it counts |
+|---|---|
+| **Generations** | Generations that produced at least one token. A run you cancel still counts if any tokens arrived |
+| **Tokens generated** | Tokens streamed from the model |
+| **Tokens per generation** | The average of the two above |
+| **Average speed** | Tokens per second while streaming, so a slow queue or a long prompt shows up here |
+| **Time spent generating** | Time the model spent streaming, not time you spent with the session open |
+| **Characters you wrote** | Characters you typed or pasted into the prompt |
+| **Characters generated** | Characters streamed from the model |
+| **Written by the model** | Generated characters as a share of everything written |
+| **Characters deleted** | Characters removed from the prompt, yours or the model's |
+
+The session half also shows the current word and character count of the prompt, which are live numbers rather than counters.
+
+Text that Miyapad inserts on your behalf is left out of **Characters you wrote**: template prefixes and suffixes, the `{predict}` and `{fill}` placeholders, search and replace, and the reformatting an instruct run does. What you type in the Instruct modal does count, both the instruction and any edits you make to its result before sending it back to the prompt.
+
+### Resetting
+
+Each half has its own button. **Reset** zeroes the open session's counters, **Reset all** zeroes every session's. Both ask first, and neither can be undone. The prompt itself, its versions, and everything else in the session are untouched.
+
+---
+
 ## Server-Side Sessions
 
 If you are using the Node.js backend, sessions are stored in SQLite (via IndexedDB on the client, synced to the server). All session operations work the same way — creating, renaming, deleting, tagging, pinning, and switching are identical whether you are using the standalone HTML file or the backend.

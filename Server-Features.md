@@ -96,9 +96,14 @@ The server can automatically create periodic backups of the SQLite database. Bac
 **How backups work:**
 
 - Backups run at a configurable interval (every 30 minutes by default).
-- Each backup is saved as a **gzip-compressed file** named `web-session-storage.db.<YYYYMMDDHHmmss>.backup.gz`.
 - If the database hasn't changed since the last backup, the backup is skipped.
-- Old backups beyond the configured keep count are automatically removed.
+- The database is checked for integrity first. If the check fails, the backup is skipped so the last good copy isn't rotated out by a broken one.
+- Each backup is a **7-Zip archive** named `web-session-storage.db.<YYYYMMDDHHmmss>.backup.7z`, holding the vacuumed database as a single LZMA-compressed entry. It is roughly a quarter the size of the gzip files earlier versions wrote.
+- Old backups beyond the configured keep count are automatically removed. Rotation covers the older `.gz` backups too, so they age out on their own after an upgrade.
+
+The 7-Zip binary ships with the server, so there is nothing to install on the host. To use a different one, point `MIYAPAD_7Z_PATH` at it.
+
+To read a backup, unpack it with any 7-Zip-capable tool (`7z x <file>.backup.7z`, or p7zip on Linux). The single entry inside is the database itself, named `web-session-storage.db.<YYYYMMDDHHmmss>.backup`, and SQLite opens it as it is.
 
 **Controlling backups (CLI flags):**
 
@@ -108,6 +113,7 @@ The server can automatically create periodic backups of the SQLite database. Bac
 | `--backupInterval` / `MIYAPAD_BACKUP_INTERVAL` | 30 | Minutes between backups |
 | `--backupKeep` / `MIYAPAD_BACKUP_KEEP` | 10 | Number of backups to keep |
 | `--backupDir` / `MIYAPAD_BACKUP_DIR` | `./backups` | Directory to store backup files |
+| `MIYAPAD_7Z_PATH` (env only) | bundled binary | Path to the 7-Zip executable used for compression |
 
 Example — keep 20 backups, check every hour:
 ```bash

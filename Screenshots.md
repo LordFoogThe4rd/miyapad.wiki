@@ -8,9 +8,23 @@ Miyapad can capture your prompt text as a styled quote image — a polished, boo
 
 1. **Select text** in the editor (optional). If you select specific text, only that portion is captured. If nothing is selected, the entire editor content is used.
 2. **Click the camera icon** (📷) on the left edge of the editor toolbar.
-3. A new browser tab opens showing the rendered screenshot image. Right-click and save the image from there.
+3. A preview window opens with the rendered image.
 
 The screenshot is generated as a high-resolution PNG (2x pixel ratio) at 800px wide.
+
+---
+
+## The Preview Window
+
+The preview shows the finished image with three controls under it:
+
+| Control | What it does |
+|---|---|
+| **File name** | Starts as the session name and today's date. Edit it before you download; `.png` is added if you leave it off. |
+| **Copy** | Puts the image on the clipboard, ready to paste into a chat or a document. |
+| **Download** | Saves the PNG under the name in the box. |
+
+Close the preview with **Escape** or the close button. There is no way to reopen it afterwards, so copy or download the image before you close it, or click the camera again to re-capture.
 
 ---
 

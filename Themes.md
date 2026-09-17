@@ -54,6 +54,8 @@ html.mytheme {
 
 Changes take effect as soon as you type or paste — no save button needed.
 
+Scrollbars follow the theme on their own: one rule on `html` sets `scrollbar-color` from `--color-base-70`, and it is inherited, so the sidebar, modals, lists, and the editor all match whatever palette you define. Override `scrollbar-color` in your own theme if you want something else.
+
 ### Creating a New Theme
 
 Click **New** to create a blank theme. It starts with a minimal template:
@@ -125,7 +127,7 @@ When attached, both the editor and sidebar are centered together as a block, ins
 
 ## Markdown Mode
 
-Click the split-view icon on the left edge of the editor to toggle **Markdown Mode**, which styles headings, bold/italics, blockquotes, lists, tables, and horizontal rules in place as you type — no separate preview pane. See [[Editor]] for details.
+Click the split-view icon on the left edge of the editor to toggle **Markdown Mode**, which styles headings, bold/italics, blockquotes, lists, tables, horizontal rules, inline code, and links in place as you type, with no separate preview pane. The markup itself is hidden until the caret reaches it. See [[Editor]] for details.
 
 ---
 
