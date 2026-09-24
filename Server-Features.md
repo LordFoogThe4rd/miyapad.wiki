@@ -41,16 +41,18 @@ See [[Getting-Started]] for download and setup instructions.
 
 The server uses the `sqlite-zstd` extension to apply transparent Zstandard compression to the `session_data`, `template_data`, `theme_data`, `connection_data`, `sampler_preset_data`, and `history_data` columns. Compression is enabled automatically when you start the server for the first time — you don't need to configure anything.
 
+A new database is set up at compression level 9. Saving doesn't wait on the compression: new rows are written uncompressed and compressed later by [zstd maintenance](#zstd-maintenance), which by default runs when the server shuts down. Level 9 stores sessions about 10% smaller than level 3, which databases created before v2.9.0 use. Those keep their level; nothing converts them.
+
 You can adjust compression settings from the **Database Tools** section in the sidebar (visible only when connected to the Miyapad backend server):
 
 | Setting | What it does |
 |---|---|
-| **Compression Level** | Speed vs. compression ratio (1–22). Levels 1–3 are fast and good for real-time use (default: 3). Levels 4–11 balance speed and size. Level 22 gives maximum compression but is very slow. |
+| **Compression Level** | Speed vs. compression ratio (1–22). Higher levels store less but make maintenance take longer. Level 22 gives maximum compression but is very slow. The box shows the level your tables currently use. |
 | **Samples Ratio** | Percentage of records sampled to train the compression dictionary (1–100). Higher values can improve compression but may cause errors on small databases. |
 | **Enable** | Activates transparent compression with your chosen settings (only shown if compression isn't already active). |
-| **Update** | Applies new compression level or samples ratio to the existing configuration. |
+| **Update** | Applies the level and samples ratio in the boxes to every compressed table. It only changes how rows are compressed from then on; rows already compressed keep their level. |
 
-To view the current compression configuration for each table, click **Show Configs**.
+To view the current compression configuration for each table, including the level it uses, click **Show Configs**.
 
 ---
 
@@ -98,7 +100,7 @@ The server can automatically create periodic backups of the SQLite database. Bac
 - Backups run at a configurable interval (every 30 minutes by default).
 - If the database hasn't changed since the last backup, the backup is skipped.
 - The database is checked for integrity first. If the check fails, the backup is skipped so the last good copy isn't rotated out by a broken one.
-- Each backup is a **7-Zip archive** named `web-session-storage.db.<YYYYMMDDHHmmss>.backup.7z`, holding the vacuumed database as a single LZMA-compressed entry. It is roughly a quarter the size of the gzip files earlier versions wrote.
+- Each backup is a **7-Zip archive** named `web-session-storage.db.<YYYYMMDDHHmmss>.backup.7z`, holding the vacuumed database as a single LZMA2-compressed entry. It is roughly a quarter the size of the gzip files earlier versions wrote.
 - Old backups beyond the configured keep count are automatically removed. Rotation covers the older `.gz` backups too, so they age out on their own after an upgrade.
 
 The 7-Zip binary ships with the server, so there is nothing to install on the host. To use a different one, point `MIYAPAD_7Z_PATH` at it.

@@ -15,6 +15,8 @@ The editor is built on the **ProseMirror** engine, so it handles long documents,
 
 By default, the editor comes pre-filled with a sample prompt so you can start generating right away.
 
+When you open a session, the cursor goes to the end of the prompt and the editor scrolls down to it, so a long prompt opens where you left off writing instead of at the top.
+
 ---
 
 ## Spell Check
